@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>政経ドリル｜共通テスト「公共、政治・経済」</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap" rel="stylesheet">
+<script src="budoux-ja.min.js"></script>
+<script src="questions.js"></script>
+<script src="config.js"></script>
+<style>
+  :root{
+    --bg:#f6f7f9; --card:#ffffff; --text:#1f2328; --sub:#555b63;
+    --main:#1f5fa8; --main-weak:#e8f0fa;
+    --ok:#1d6b3a; --ok-weak:#e6f4ea;
+    --ng:#a1361f; --ng-weak:#fbeae5;
+    --line:#d5d9df;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--text);
+    font-family:"BIZ UDPGothic","Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Meiryo",sans-serif;
+    font-size:17px;line-height:1.7}
+  .wrap{max-width:680px;margin:0 auto;padding:16px 16px 48px}
+  h1{font-size:1.35rem;margin:4px 0 2px;line-height:1.4}
+  h2{font-size:1.1rem;margin:28px 0 10px;line-height:1.4}
+  .tight{word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}
+  .sub{color:var(--sub);font-size:.92rem;margin:0}
+  .count{display:inline-block;margin-top:10px;padding:4px 12px;border-radius:999px;
+    background:var(--main-weak);color:var(--main);font-weight:700}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:12px 0}
+  .rules{margin:0;padding-left:1.4em}
+  .rules li{margin:4px 0;padding-left:.2em}
+  .rules li::marker{content:"● ";color:var(--main)}
+  button{font:inherit;cursor:pointer}
+  .btn{display:block;width:100%;min-height:48px;padding:10px 14px;border-radius:10px;
+    border:2px solid var(--main);background:var(--main);color:#fff;font-weight:700;font-size:1rem;margin-top:10px}
+  .btn.ghost{background:#fff;color:var(--main)}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+  .btn:focus-visible,.choice:focus-visible,.secbtn:focus-visible{outline:3px solid #f0a020;outline-offset:2px}
+  .part{font-size:.9rem;color:var(--sub);font-weight:700;margin:18px 0 4px}
+  .secbtn{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;text-align:left;
+    background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0;color:var(--text)}
+  .secbtn .nm{flex:1;font-weight:700}
+  .secbtn .st{font-size:.85rem;color:var(--sub);text-align:right;white-space:nowrap}
+  .bar{height:6px;background:#e3e6ea;border-radius:3px;overflow:hidden;margin-top:4px;width:84px;margin-left:auto}
+  .bar i{display:block;height:100%;background:var(--main)}
+  .qhead{display:flex;justify-content:space-between;align-items:center;font-size:.9rem;color:var(--sub);gap:8px}
+  .tag{display:inline-block;font-size:.8rem;font-weight:700;padding:2px 8px;border-radius:6px;border:1px solid currentColor}
+  .tag.l1{color:var(--main)} .tag.l2{color:#7a4a00}
+  .progress{height:6px;background:#e3e6ea;border-radius:3px;overflow:hidden;margin:8px 0 14px}
+  .progress i{display:block;height:100%;background:var(--main);transition:width .2s}
+  .qtext{font-size:1.08rem;font-weight:700;margin:6px 0 14px;white-space:pre-line}
+  .choice{display:flex;gap:10px;align-items:flex-start;width:100%;min-height:52px;text-align:left;
+    background:#fff;border:2px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0;color:var(--text);line-height:1.6}
+  .choice .no{font-weight:700;min-width:1.6em}
+  .choice.correct{border-color:var(--ok);background:var(--ok-weak)}
+  .choice.wrong{border-color:var(--ng);background:var(--ng-weak)}
+  .choice .mark{margin-left:auto;font-weight:700;white-space:nowrap;padding-left:6px}
+  .choice.correct .mark{color:var(--ok)} .choice.wrong .mark{color:var(--ng)}
+  .feedback{border-radius:10px;padding:12px 14px;margin-top:12px;border:2px solid}
+  .feedback.ok{border-color:var(--ok);background:var(--ok-weak)}
+  .feedback.ng{border-color:var(--ng);background:var(--ng-weak)}
+  .feedback .verdict{font-weight:700;font-size:1.05rem}
+  .feedback.ok .verdict{color:var(--ok)} .feedback.ng .verdict{color:var(--ng)}
+  .feedback .src{font-size:.85rem;color:var(--sub);margin-top:6px}
+  .score{font-size:2rem;font-weight:700;text-align:center;margin:8px 0 0}
+  .wrongitem{border-top:1px solid var(--line);padding:10px 0}
+  .wrongitem:first-child{border-top:none}
+  .wrongitem .ans{font-weight:700;color:var(--ok)}
+  .wrongitem .wexp{font-size:.95rem;color:var(--sub);margin-top:4px}
+  .small{font-size:.85rem;color:var(--sub)}
+  .linkbtn{background:none;border:none;color:var(--sub);text-decoration:underline;padding:12px 0;min-height:44px}
+  .hidden{display:none}
+  .codebox label{display:block;font-weight:700;margin-bottom:6px}
+  .codebox input{font:inherit;font-size:1.1rem;width:100%;min-height:48px;padding:8px 12px;border:2px solid var(--line);border-radius:10px;letter-spacing:.05em}
+  .codebox input:focus-visible{outline:3px solid #f0a020;outline-offset:2px}
+  .msg{margin:8px 0 0;font-size:.95rem}
+  .msg.ng{color:var(--ng)} .msg.ok{color:var(--ok)}
+  .codeline{font-size:.9rem;color:var(--sub);margin:10px 0 0}
+  .sendline{text-align:center;font-size:.92rem;color:var(--sub);margin:8px 0 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- トップ -->
+<section id="home">
+  <h1 class="tight"><budoux-ja>政経ドリル</budoux-ja></h1>
+  <p class="sub tight"><budoux-ja>共通テスト「公共、政治・経済」対策｜教科書：詳述政治・経済</budoux-ja></p>
+  <div class="count" id="countdown"></div>
+
+  <div class="card">
+    <ul class="rules">
+      <li class="tight"><budoux-ja>1日1単元、10問を解く（約10分）</budoux-ja></li>
+      <li class="tight"><budoux-ja>まちがえたら、解説を読んでから次へ</budoux-ja></li>
+      <li class="tight" id="ruleRecord"><budoux-ja>記録はこの端末だけに保存されます</budoux-ja></li>
+    </ul>
+  </div>
+
+  <div class="card codebox hidden" id="codeBox">
+    <label for="codeInput">生徒コードを入れてください</label>
+    <p class="small" style="margin:0 0 8px">先生から配られたコード（例：S1-1234）。最初の1回だけ入れます。</p>
+    <input id="codeInput" autocomplete="off" autocapitalize="characters" inputmode="text" placeholder="S1-1234">
+    <button class="btn" id="btnCode">登録する</button>
+    <p class="msg" id="codeMsg"></p>
+  </div>
+
+  <button class="btn" id="btnWrong"></button>
+  <button class="btn ghost" id="btnMix">全単元からランダムに10問</button>
+
+  <h2 class="tight">単元を選ぶ</h2>
+  <div id="sectionList"></div>
+
+  <p class="small" style="margin-top:24px">今後、政治分野・国際分野・公共の単元を追加します。</p>
+  <p class="codeline hidden" id="codeLine"></p>
+  <button class="linkbtn" id="btnReset">この端末の記録を消す</button>
+</section>
+
+<!-- 演習 -->
+<section id="quiz" class="hidden">
+  <div class="qhead">
+    <span id="qSection"></span>
+    <span id="qNum"></span>
+  </div>
+  <div class="progress"><i id="qBar"></i></div>
+  <div><span class="tag" id="qTag"></span></div>
+  <p class="qtext tight" id="qText"></p>
+  <div id="choices"></div>
+  <div id="feedback"></div>
+  <button class="btn hidden" id="btnNext">次へ</button>
+  <button class="linkbtn" id="btnQuit">中断してトップへ</button>
+</section>
+
+<!-- 結果 -->
+<section id="result" class="hidden">
+  <h1>結果</h1>
+  <div class="card">
+    <p class="score" id="rScore"></p>
+    <p class="sub" style="text-align:center" id="rMsg"></p>
+    <p class="sendline" id="rSend"></p>
+  </div>
+  <button class="btn" id="btnRetryWrong">まちがえた問題だけもう一度</button>
+  <button class="btn ghost" id="btnHome">トップへ戻る</button>
+  <h2 id="rWrongHead">まちがえた問題</h2>
+  <div class="card" id="rWrongList"></div>
+</section>
+
+</div>
+
+<script>
+(function(){
+  const STORE_KEY = "seikeiDrill_v1";
+  const EXAM_DATE = new Date(2027, 0, 16); // 2027年1月16日（土）
+  const PER_SESSION = 10;
+  const MIX_FROM_OTHERS = 2; // 分散学習：前に解いた別の単元から混ぜる数
+  const NUMS = ["①","②","③","④"];
+  const CODE_KEY = "seikeiDrill_code";
+  const QUEUE_KEY = "seikeiDrill_queue";
+  const SEND_ON = typeof RECORD_URL === "string" && RECORD_URL.length > 0;
+  function lsGet(k, d){ try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch(e){ return d; } }
+  function lsSet(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
+  let studentCode = lsGet(CODE_KEY, "");
+  const secName = {}; SECTIONS.forEach(s => secName[s.key] = s.name);
+
+  // ---------- 先生への記録送信 ----------
+  async function flushQueue(){
+    if (!SEND_ON) return { sent:0, left:0 };
+    let q = lsGet(QUEUE_KEY, []), sent = 0;
+    while (q.length){
+      try {
+        const res = await fetch(RECORD_URL, { method:"POST", headers:{ "Content-Type":"text/plain;charset=utf-8" }, body: JSON.stringify(q[0]) });
+        const j = await res.json();
+        if (!j.ok && j.error !== "unknown_code") break;
+        q.shift(); lsSet(QUEUE_KEY, q); sent++;
+      } catch(e){ break; }
+    }
+    return { sent, left:q.length };
+  }
+  async function checkCode(code){
+    const res = await fetch(RECORD_URL + "?action=check&code=" + encodeURIComponent(code));
+    const j = await res.json(); return !!j.ok;
+  }
+
+  // ---------- 記録（この端末だけ） ----------
+  let rec = {};
+  try { rec = JSON.parse(localStorage.getItem(STORE_KEY) || "{}") || {}; } catch(e){ rec = {}; }
+  function save(){ try { localStorage.setItem(STORE_KEY, JSON.stringify(rec)); } catch(e){} }
+
+  const byId = {}; QUESTIONS.forEach(q => byId[q.id] = q);
+  const $ = id => document.getElementById(id);
+  function esc(s){ return String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+  function bx(s){ return "<budoux-ja>" + esc(s) + "</budoux-ja>"; }
+  function shuffle(a){ a = a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+  function show(id){ ["home","quiz","result"].forEach(s => $(s).classList.toggle("hidden", s !== id)); window.scrollTo(0,0); }
+
+  function wrongIds(){ return QUESTIONS.filter(q => rec[q.id] && rec[q.id].last === 0).map(q => q.id); }
+
+  // 優先度：前回まちがえた → まだ解いていない → 正解したもの（古い順）
+  function priority(q){
+    const r = rec[q.id];
+    if (!r) return 1;
+    if (r.last === 0) return 0;
+    return 2 + (r.t || 0) / 1e13;
+  }
+  function pick(pool, n){
+    return shuffle(pool).sort((a,b) => priority(a) - priority(b)).slice(0, n);
+  }
+
+  // ---------- トップ ----------
+  function renderCode(){
+    if (!SEND_ON){ $("codeBox").classList.add("hidden"); $("codeLine").classList.add("hidden"); return; }
+    $("codeBox").classList.toggle("hidden", !!studentCode);
+    $("codeLine").classList.toggle("hidden", !studentCode);
+    $("codeLine").innerHTML = studentCode ? "生徒コード：" + esc(studentCode) + "　<button class=\"linkbtn\" id=\"btnChangeCode\" style=\"padding:0;min-height:auto\">変更する</button>" : "";
+    if (studentCode) $("btnChangeCode").onclick = () => { studentCode = ""; lsSet(CODE_KEY, ""); renderCode(); };
+    $("ruleRecord").innerHTML = bx(studentCode
+      ? "結果は先生の記録表にも送られます（送るのは生徒コードと結果だけで、名前は送りません）"
+      : "生徒コードを入れるまで、記録はこの端末だけに保存されます");
+  }
+  function renderHome(){
+    renderCode();
+    const days = Math.ceil((EXAM_DATE - new Date(new Date().toDateString())) / 86400000);
+    $("countdown").textContent = days > 0 ? "共通テストまで あと" + days + "日" : "共通テスト当日・終了後";
+
+    const w = wrongIds().length;
+    $("btnWrong").textContent = "まちがえた問題だけ解く（" + w + "問）";
+    $("btnWrong").disabled = w === 0;
+
+    let html = "", lastPart = "";
+    SECTIONS.forEach(s => {
+      if (s.part !== lastPart){ html += '<p class="part">' + esc(s.part) + '</p>'; lastPart = s.part; }
+      const qs = QUESTIONS.filter(q => q.s === s.key);
+      const done = qs.filter(q => rec[q.id]);
+      const ok = done.filter(q => rec[q.id].last === 1).length;
+      const pct = qs.length ? Math.round(ok / qs.length * 100) : 0;
+      html += '<button class="secbtn" data-sec="' + s.key + '">' +
+        '<span class="nm tight">' + bx(s.name) + '</span>' +
+        '<span class="st">' + (done.length ? "正解 " + ok + " / " + qs.length + "問" : "未挑戦（" + qs.length + "問）") +
+        '<span class="bar"><i style="width:' + pct + '%"></i></span></span></button>';
+    });
+    $("sectionList").innerHTML = html;
+    $("sectionList").querySelectorAll(".secbtn").forEach(b => b.onclick = () => startSection(b.dataset.sec));
+    resetArm = false; $("btnReset").textContent = "この端末の記録を消す";
+  }
+
+  // ---------- 出題 ----------
+  let session = null;
+
+  function startSection(key){
+    const own = QUESTIONS.filter(q => q.s === key);
+    const studiedOthers = QUESTIONS.filter(q => q.s !== key && rec[q.id]);
+    const nOthers = Math.min(MIX_FROM_OTHERS, studiedOthers.length);
+    let list = pick(own, PER_SESSION - nOthers).concat(pick(studiedOthers, nOthers));
+    const name = SECTIONS.find(s => s.key === key).name;
+    begin(list, name);
+  }
+  function begin(list, label){
+    // できた実感から入れるよう、基本→共テ型の順に並べる
+    list = list.slice().sort((a,b) => a.lv - b.lv);
+    session = { list, label, i:0, results:[] };
+    show("quiz"); renderQuestion();
+  }
+
+  function renderQuestion(){
+    const q = session.list[session.i];
+    const secName = SECTIONS.find(s => s.key === q.s).name;
+    $("qSection").textContent = session.label === secName ? secName : session.label + "｜" + secName;
+    $("qNum").textContent = (session.i + 1) + " / " + session.list.length;
+    $("qBar").style.width = (session.i / session.list.length * 100) + "%";
+    $("qTag").textContent = q.lv === 1 ? "基本" : "共テ型";
+    $("qTag").className = "tag l" + q.lv;
+    $("qText").innerHTML = bx(q.q);
+
+    session.order = shuffle([0,1,2,3]);
+    $("choices").innerHTML = session.order.map((ci, k) =>
+      '<button class="choice tight" data-k="' + k + '"><span class="no">' + NUMS[k] + '</span><span>' + bx(q.c[ci]) + '</span><span class="mark"></span></button>'
+    ).join("");
+    $("choices").querySelectorAll(".choice").forEach(b => b.onclick = () => answer(+b.dataset.k));
+    $("feedback").innerHTML = "";
+    $("btnNext").classList.add("hidden");
+  }
+
+  function answer(k){
+    const q = session.list[session.i];
+    const correctK = session.order.indexOf(0);
+    const ok = k === correctK;
+    const btns = $("choices").querySelectorAll(".choice");
+    btns.forEach(b => b.disabled = true);
+    btns[correctK].classList.add("correct"); btns[correctK].querySelector(".mark").textContent = "○ 正解";
+    if (!ok){ btns[k].classList.add("wrong"); btns[k].querySelector(".mark").textContent = "× あなたの答え"; }
+
+    const r = rec[q.id] || { n:0, w:0 };
+    r.n++; if (!ok) r.w++; r.last = ok ? 1 : 0; r.t = Date.now();
+    rec[q.id] = r; save();
+    session.results.push({ id:q.id, ok });
+
+    $("feedback").innerHTML =
+      '<div class="feedback ' + (ok ? "ok" : "ng") + '">' +
+      '<div class="verdict">' + (ok ? "○ 正解" : "× 不正解　正解は " + NUMS[correctK]) + '</div>' +
+      '<div>' + esc(q.e) + '</div>' +
+      '<div class="src">教科書：' + esc(q.src) + '</div></div>';
+    const last = session.i === session.list.length - 1;
+    $("btnNext").textContent = last ? "結果を見る" : "次へ";
+    $("btnNext").classList.remove("hidden");
+    $("btnNext").focus({preventScroll:true});
+    $("feedback").scrollIntoView({behavior:"smooth", block:"nearest"});
+  }
+
+  function next(){
+    session.i++;
+    if (session.i >= session.list.length) return renderResult();
+    renderQuestion(); window.scrollTo(0,0);
+  }
+
+  // ---------- 結果 ----------
+  function renderResult(){
+    const total = session.results.length;
+    const ok = session.results.filter(r => r.ok).length;
+    $("rScore").textContent = ok + " / " + total;
+    const rate = ok / total;
+    $("rMsg").textContent = rate === 1 ? "全問正解。明日は次の単元へ進もう。"
+      : rate >= 0.7 ? "7割クリア。まちがえた問題をもう一度見ておこう。"
+      : "まちがえた問題の解説を読んで、もう一度解いてみよう。";
+    const wrong = session.results.filter(r => !r.ok).map(r => byId[r.id]);
+    $("btnRetryWrong").classList.toggle("hidden", wrong.length === 0);
+    $("rWrongHead").classList.toggle("hidden", wrong.length === 0);
+    $("rWrongList").classList.toggle("hidden", wrong.length === 0);
+    $("rWrongList").innerHTML = wrong.map(q =>
+      '<div class="wrongitem"><div class="tight">' + bx(q.q) + '</div>' +
+      '<div class="ans">正解：' + esc(q.c[0]) + '</div>' +
+      '<div class="wexp">' + esc(q.e) + '</div></div>').join("");
+    session.wrong = wrong;
+    show("result");
+    $("rSend").textContent = "";
+    if (SEND_ON && studentCode){
+      const q = lsGet(QUEUE_KEY, []);
+      q.push({ sid: Date.now().toString(36) + Math.random().toString(36).slice(2,8), code: studentCode,
+               t: new Date().toISOString(), label: session.label,
+               answers: session.results.map(r => ({ id:r.id, unit: secName[byId[r.id].s], ok: r.ok })) });
+      lsSet(QUEUE_KEY, q);
+      $("rSend").textContent = "先生に記録を送っています…";
+      flushQueue().then(r => {
+        $("rSend").textContent = r.left === 0 ? "先生に記録を送りました。" : "記録を送れませんでした。次に解いたときに、まとめて送ります。";
+      });
+    }
+  }
+
+  // ---------- ボタン ----------
+  $("btnNext").onclick = next;
+  $("btnQuit").onclick = () => { renderHome(); show("home"); };
+  $("btnHome").onclick = () => { renderHome(); show("home"); };
+  $("btnRetryWrong").onclick = () => begin(session.wrong, "まちがえた問題");
+  $("btnWrong").onclick = () => begin(pick(wrongIds().map(id => byId[id]), PER_SESSION), "まちがえた問題");
+  $("btnMix").onclick = () => begin(pick(QUESTIONS, PER_SESSION), "全単元ミックス");
+  let resetArm = false;
+  $("btnReset").onclick = () => {
+    if (!resetArm){ resetArm = true; $("btnReset").textContent = "本当に消す場合は、もう一度押してください"; return; }
+    rec = {}; save(); renderHome();
+  };
+
+  $("btnCode").onclick = async () => {
+    const code = $("codeInput").value.trim().toUpperCase().replace(/[‐－ー―]/g, "-");
+    if (!/^S\d+-\d{4}$/.test(code)){ $("codeMsg").className = "msg ng"; $("codeMsg").textContent = "形が違います。S1-1234 のように入れてください。"; return; }
+    $("codeMsg").className = "msg"; $("codeMsg").textContent = "確認しています…";
+    $("btnCode").disabled = true;
+    try {
+      const ok = await checkCode(code);
+      if (ok){ studentCode = code; lsSet(CODE_KEY, code); $("codeMsg").textContent = ""; renderHome(); }
+      else { $("codeMsg").className = "msg ng"; $("codeMsg").textContent = "このコードは登録されていません。先生に確認してください。"; }
+    } catch(e){ $("codeMsg").className = "msg ng"; $("codeMsg").textContent = "通信できませんでした。電波のよい場所で、もう一度押してください。"; }
+    $("btnCode").disabled = false;
+  };
+
+  renderHome();
+  flushQueue();
+})();
+</script>
+</body>
+</html>
