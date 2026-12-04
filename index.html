@@ -65,6 +65,9 @@
   .feedback.ng{border-color:var(--ng);background:var(--ng-weak)}
   .feedback .verdict{font-weight:700;font-size:1.05rem}
   .feedback.ok .verdict{color:var(--ok)} .feedback.ng .verdict{color:var(--ng)}
+  .exp .step,.wexp .step{margin-top:6px}
+  .exp .calc,.wexp .calc{margin:2px 0 4px 1.4em;padding:2px 10px;background:rgba(255,255,255,.75);border-left:3px solid var(--main);border-radius:4px;font-variant-numeric:tabular-nums;white-space:nowrap;overflow-x:auto}
+  .exp .line+.step,.exp .calc+.line,.exp .step+.line{margin-top:6px}
   .feedback .src{font-size:.85rem;color:var(--sub);margin-top:6px}
   .score{font-size:2rem;font-weight:700;text-align:center;margin:8px 0 0}
   .wrongitem{border-top:1px solid var(--line);padding:10px 0}
@@ -192,6 +195,13 @@
   const byId = {}; QUESTIONS.forEach(q => byId[q.id] = q);
   const $ = id => document.getElementById(id);
   function esc(s){ return String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+  // 解説を行ごとに分け、①②…の手順と計算の行を見分けやすくする
+  function expHtml(t){
+    return String(t).split("\n").map(l => {
+      const cls = /^[①②③④⑤]/.test(l) ? "step" : /^　/.test(l) ? "calc" : "line";
+      return '<div class="' + cls + '">' + esc(l.replace(/^　/, "")) + '</div>';
+    }).join("");
+  }
   function bx(s){ return "<budoux-ja>" + esc(s) + "</budoux-ja>"; }
   function shuffle(a){ a = a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
   function show(id){ ["home","quiz","result"].forEach(s => $(s).classList.toggle("hidden", s !== id)); window.scrollTo(0,0); }
@@ -300,7 +310,7 @@
     $("feedback").innerHTML =
       '<div class="feedback ' + (ok ? "ok" : "ng") + '">' +
       '<div class="verdict">' + (ok ? "○ 正解" : "× 不正解　正解は " + NUMS[correctK]) + '</div>' +
-      '<div>' + esc(q.e) + '</div>' +
+      '<div class="exp">' + expHtml(q.e) + '</div>' +
       '<div class="src">教科書：' + esc(q.src) + '</div></div>';
     const last = session.i === session.list.length - 1;
     $("btnNext").textContent = last ? "結果を見る" : "次へ";
@@ -331,7 +341,7 @@
     $("rWrongList").innerHTML = wrong.map(q =>
       '<div class="wrongitem"><div class="tight">' + bx(q.q) + '</div>' +
       '<div class="ans">正解：' + esc(q.c[0]) + '</div>' +
-      '<div class="wexp">' + esc(q.e) + '</div></div>').join("");
+      '<div class="wexp">' + expHtml(q.e) + '</div></div>').join("");
     session.wrong = wrong;
     show("result");
     $("rSend").textContent = "";
