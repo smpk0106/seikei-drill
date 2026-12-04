@@ -86,6 +86,52 @@
   .msg.ng{color:var(--ng)} .msg.ok{color:var(--ok)}
   .codeline{font-size:.9rem;color:var(--sub);margin:10px 0 0}
   .sendline{text-align:center;font-size:.92rem;color:var(--sub);margin:8px 0 0}
+  /* 今日のノルマ */
+  .norma h2{margin:0 0 8px}
+  .nrow{display:flex;align-items:center;gap:10px;margin:8px 0}
+  .nrow .lb{flex:1;font-weight:700}
+  .nrow .ct{font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
+  .nbar{height:10px;background:#e3e6ea;border-radius:5px;overflow:hidden}
+  .nbar i{display:block;height:100%;background:var(--main);transition:width .3s}
+  .nbar.done i{background:var(--ok)}
+  .ndone{margin:10px 0 0;padding:8px 12px;border-radius:8px;background:var(--ok-weak);color:var(--ok);font-weight:700}
+  /* カレンダー */
+  .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;margin-top:8px}
+  .cal .dw{font-size:.75rem;color:var(--sub);font-weight:700}
+  .cal .dw.sun{color:var(--ng)} .cal .dw.sat{color:var(--main)}
+  .cal .d{aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:8px;font-size:.85rem;color:var(--sub);background:#f1f3f5;line-height:1.1}
+  .cal .d.e{background:none}
+  .cal .d.today{outline:2px solid var(--main);color:var(--text);font-weight:700}
+  .cal .d.st{background:#fff4d6;color:#7a4a00;font-weight:700}
+  .cal .d.st::after{content:"★";font-size:1rem;color:#d98a00}
+  .cal .d.exam{background:var(--ng-weak);color:var(--ng);font-weight:700}
+  .calsum{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;margin-top:10px;font-size:.92rem}
+  .calsum b{font-size:1.1rem}
+  /* 単元マップ */
+  .legend{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:.8rem;color:var(--sub);margin:0 0 4px}
+  .legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-1px;border:1px solid var(--line)}
+  .legend .g0::before{background:#f1f3f5} .legend .g1::before{background:#fff1c2} .legend .g2::before{background:#d7f0dd} .legend .g3::before{background:#f5d36b}
+  .map{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .tile{border:2px solid var(--line);border-radius:12px;padding:10px;background:#f1f3f5;display:flex;flex-direction:column}
+  .tile.s1{background:#fff8dc;border-color:#e8c860}
+  .tile.s2{background:#e9f6ec;border-color:#7cc08f}
+  .tile.s3{background:#fbe7a6;border-color:#c99a1a}
+  .tile .go{all:unset;cursor:pointer;display:block;flex:1;min-height:64px;border-radius:8px}
+  .tile .go:focus-visible,.tile .boss:focus-visible{outline:3px solid #f0a020;outline-offset:2px}
+  .tile .nm{font-weight:700;line-height:1.4}
+  .tile .st{font-size:.8rem;color:var(--sub);margin-top:4px}
+  .tile .stl{display:inline-block;font-size:.75rem;font-weight:700;padding:0 6px;border-radius:4px;background:#fff;border:1px solid var(--line);margin-top:4px}
+  .tile .boss{margin-top:8px;min-height:44px;border-radius:8px;border:2px solid #7a1f6b;background:#7a1f6b;color:#fff;font-weight:700;font-size:.9rem}
+  .tile .won{margin-top:6px;font-size:.8rem;font-weight:700;color:#6b4a00}
+  /* 称号 */
+  .badges{display:flex;flex-wrap:wrap;gap:8px}
+  .badge{border-radius:999px;padding:4px 12px;font-size:.85rem;font-weight:700;border:1.5px solid #c99a1a;background:#fbe7a6;color:#5a3d00}
+  .badge.lock{border-style:dashed;border-color:var(--line);background:#fff;color:#9aa0a6;font-weight:400}
+  /* 結果 */
+  .celebrate{margin:10px 0 0;padding:10px 12px;border-radius:10px;background:#fbe7a6;color:#5a3d00;font-weight:700;text-align:center}
+  .celebrate.boss{background:#f3e3f0;color:#7a1f6b}
+  .tag.boss{color:#7a1f6b}
+  .tag.rv{color:var(--ok)}
 </style>
 </head>
 <body>
@@ -97,12 +143,17 @@
   <p class="sub tight"><budoux-ja>共通テスト「公共、政治・経済」対策｜教科書：詳述政治・経済、詳述公共</budoux-ja></p>
   <div class="count" id="countdown"></div>
 
-  <div class="card">
-    <ul class="rules">
-      <li class="tight"><budoux-ja>1日1単元、10問を解く（約10分）</budoux-ja></li>
-      <li class="tight"><budoux-ja>まちがえたら、解説を読んでから次へ</budoux-ja></li>
-      <li class="tight" id="ruleRecord"><budoux-ja>記録はこの端末だけに保存されます</budoux-ja></li>
-    </ul>
+  <div class="card norma" id="normaCard">
+    <h2>今日のノルマ</h2>
+    <div class="nrow"><span class="lb">10問を解く</span><span class="ct" id="nNew"></span></div>
+    <div class="nbar" id="nNewBar"><i></i></div>
+    <div id="nRvBox">
+      <div class="nrow"><span class="lb">今日の復習</span><span class="ct" id="nRv"></span></div>
+      <div class="nbar" id="nRvBar"><i></i></div>
+    </div>
+    <p class="small" id="nRvNone" style="margin:8px 0 0">今日の復習はありません。</p>
+    <p class="ndone hidden" id="nDone">ノルマ達成！カレンダーにスタンプを押しました。</p>
+    <button class="btn" id="btnReview"></button>
   </div>
 
   <div class="card codebox hidden" id="codeBox">
@@ -113,13 +164,29 @@
     <p class="msg" id="codeMsg"></p>
   </div>
 
-  <button class="btn" id="btnWrong"></button>
+  <div class="card">
+    <h2 style="margin:0" id="calTitle"></h2>
+    <div class="cal" id="cal"></div>
+    <div class="calsum"><span>今月のスタンプ <b id="calMonth"></b>日</span><span>克服した問題 <b id="mastered"></b>問</span></div>
+  </div>
+
+  <h2 class="tight">単元マップ</h2>
+  <p class="legend"><span class="g0">未挑戦</span><span class="g1">挑戦中</span><span class="g2">合格（8割正解）</span><span class="g3">クリア</span></p>
+  <p class="small" style="margin:0 0 8px">合格すると「ボスに挑む」が出ます。共テ型3問に全問正解で単元クリア、称号がもらえます。</p>
+  <div id="sectionList"></div>
   <button class="btn ghost" id="btnMix">全単元からランダムに10問</button>
 
-  <h2 class="tight">単元を選ぶ</h2>
-  <div id="sectionList"></div>
+  <h2 class="tight">称号</h2>
+  <div class="badges" id="badgeList"></div>
 
-  <p class="small" style="margin-top:24px">今後、政治分野・国際分野の単元を追加します。</p>
+  <div class="card" style="margin-top:24px">
+    <ul class="rules">
+      <li class="tight"><budoux-ja>まちがえた問題は、翌日と3日後に「今日の復習」で出ます。2回続けて正解したら克服です</budoux-ja></li>
+      <li class="tight"><budoux-ja>まちがえたら、解説を読んでから次へ</budoux-ja></li>
+      <li class="tight" id="ruleRecord"><budoux-ja>記録はこの端末だけに保存されます</budoux-ja></li>
+    </ul>
+  </div>
+  <p class="small">今後、政治分野・国際分野の単元を追加します。</p>
   <p class="codeline hidden" id="codeLine"></p>
   <button class="linkbtn" id="btnReset">この端末の記録を消す</button>
 </section>
@@ -145,8 +212,10 @@
   <div class="card">
     <p class="score" id="rScore"></p>
     <p class="sub" style="text-align:center" id="rMsg"></p>
+    <div id="rCelebrate"></div>
     <p class="sendline" id="rSend"></p>
   </div>
+  <button class="btn hidden" id="btnBossAgain">別の3問でボスに再挑戦</button>
   <button class="btn" id="btnRetryWrong">まちがえた問題だけもう一度</button>
   <button class="btn ghost" id="btnHome">トップへ戻る</button>
   <h2 id="rWrongHead">まちがえた問題</h2>
@@ -164,6 +233,11 @@
   const NUMS = ["①","②","③","④"];
   const CODE_KEY = "seikeiDrill_code";
   const QUEUE_KEY = "seikeiDrill_queue";
+  const META_KEY = "seikeiDrill_meta";  // スタンプ・ノルマ・ボスの記録
+  const NORMA_NEW = 10;    // 今日のノルマ：解く問題数
+  const REVIEW_MAX = 10;   // 今日のノルマ：復習の上限（多い日は翌日以降に回す）
+  const PASS_RATE = 0.8;   // 単元の合格ライン
+  const BOSS_N = 3;        // ボス問題の数
   const SEND_ON = typeof RECORD_URL === "string" && RECORD_URL.length > 0;
   function lsGet(k, d){ try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch(e){ return d; } }
   function lsSet(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
@@ -193,6 +267,43 @@
   let rec = {};
   try { rec = JSON.parse(localStorage.getItem(STORE_KEY) || "{}") || {}; } catch(e){ rec = {}; }
   function save(){ try { localStorage.setItem(STORE_KEY, JSON.stringify(rec)); } catch(e){} }
+  let meta = lsGet(META_KEY, null) || {};
+  meta.days = meta.days || {}; meta.boss = meta.boss || {};
+  function saveMeta(){ lsSet(META_KEY, meta); }
+
+  // ---------- 日付 ----------
+  function dkey(d){ d = d || new Date(); return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0"); }
+  function addDays(key, n){ const [y,m,d] = key.split("-").map(Number); return dkey(new Date(y, m-1, d+n)); }
+  const today = () => dkey();
+
+  // ---------- 復習と克服 ----------
+  // まちがえる → 翌日に復習 → 正解 → 3日後に復習 → 正解（2回連続）→ 克服
+  function migrate(){
+    let ch = false;
+    Object.keys(rec).forEach(id => { const r = rec[id]; if (r.last === 0 && r.due === undefined && !r.mastered){ r.due = today(); r.streak = 0; ch = true; } });
+    if (ch) save();
+  }
+  function dueList(){ const t = today(); return QUESTIONS.filter(q => { const r = rec[q.id]; return r && r.due && r.due <= t; }).sort((a,b) => rec[a.id].due < rec[b.id].due ? -1 : 1); }
+  function masteredCount(){ return QUESTIONS.filter(q => rec[q.id] && rec[q.id].mastered).length; }
+
+  // ---------- 今日のノルマ ----------
+  function day(){
+    const t = today();
+    if (!meta.days[t]){ meta.days[t] = { n:0, rv:0, rvGoal: Math.min(dueList().length, REVIEW_MAX), stamp:false }; saveMeta(); }
+    return meta.days[t];
+  }
+  function normaDone(dy){ return dy.n >= NORMA_NEW && dy.rv >= dy.rvGoal; }
+  function stampDays(){ return Object.keys(meta.days).filter(k => meta.days[k].stamp); }
+
+  // ---------- 単元の状態 ----------
+  // 0 未挑戦 / 1 挑戦中 / 2 合格 / 3 クリア（ボス撃破）
+  function secState(key){
+    const qs = QUESTIONS.filter(q => q.s === key);
+    const done = qs.filter(q => rec[q.id]);
+    const ok = done.filter(q => rec[q.id].last === 1).length;
+    const st = meta.boss[key] ? 3 : done.length === 0 ? 0 : ok / qs.length >= PASS_RATE ? 2 : 1;
+    return { st, ok, total: qs.length, done: done.length };
+  }
 
   const byId = {}; QUESTIONS.forEach(q => byId[q.id] = q);
   const $ = id => document.getElementById(id);
@@ -238,24 +349,62 @@
     const days = Math.ceil((EXAM_DATE - new Date(new Date().toDateString())) / 86400000);
     $("countdown").textContent = days > 0 ? "共通テストまで あと" + days + "日" : "共通テスト当日・終了後";
 
-    const w = wrongIds().length;
-    $("btnWrong").textContent = "まちがえた問題だけ解く（" + w + "問）";
-    $("btnWrong").disabled = w === 0;
+    // 今日のノルマ
+    const dy = day();
+    const dueNow = dueList().length;
+    $("nNew").textContent = Math.min(dy.n, NORMA_NEW) + " / " + NORMA_NEW;
+    $("nNewBar").firstElementChild.style.width = Math.min(dy.n / NORMA_NEW, 1) * 100 + "%";
+    $("nNewBar").classList.toggle("done", dy.n >= NORMA_NEW);
+    $("nRvBox").classList.toggle("hidden", dy.rvGoal === 0);
+    $("nRvNone").classList.toggle("hidden", dy.rvGoal !== 0);
+    $("nRv").textContent = Math.min(dy.rv, dy.rvGoal) + " / " + dy.rvGoal;
+    $("nRvBar").firstElementChild.style.width = (dy.rvGoal ? Math.min(dy.rv / dy.rvGoal, 1) * 100 : 0) + "%";
+    $("nRvBar").classList.toggle("done", dy.rv >= dy.rvGoal);
+    $("nDone").classList.toggle("hidden", !dy.stamp);
+    const rvLeft = Math.min(dueNow, Math.max(dy.rvGoal - dy.rv, 0));
+    $("btnReview").textContent = rvLeft > 0 ? "今日の復習を解く（" + rvLeft + "問）" : "復習をもっと解く（" + Math.min(dueNow, PER_SESSION) + "問）";
+    $("btnReview").className = (rvLeft > 0 ? "btn" : "btn ghost") + (dueNow === 0 ? " hidden" : "");
 
+    // カレンダー
+    const now = new Date(), y = now.getFullYear(), m = now.getMonth();
+    $("calTitle").textContent = (m + 1) + "月のスタンプ";
+    const first = new Date(y, m, 1).getDay(), last = new Date(y, m + 1, 0).getDate();
+    const stamps = new Set(stampDays());
+    let cal = ["日","月","火","水","木","金","土"].map((w,i) => '<div class="dw' + (i===0?" sun":i===6?" sat":"") + '">' + w + '</div>').join("");
+    for (let i = 0; i < first; i++) cal += '<div class="d e"></div>';
+    for (let d = 1; d <= last; d++){
+      const k = dkey(new Date(y, m, d));
+      const exam = y === EXAM_DATE.getFullYear() && m === EXAM_DATE.getMonth() && d === EXAM_DATE.getDate();
+      const cls = ["d"]; if (stamps.has(k)) cls.push("st"); if (k === today()) cls.push("today"); if (exam) cls.push("exam");
+      cal += '<div class="' + cls.join(" ") + '" aria-label="' + (m+1) + '月' + d + '日' + (stamps.has(k) ? ' スタンプあり' : '') + '">' + (exam ? "本番" : d) + '</div>';
+    }
+    $("cal").innerHTML = cal;
+    $("calMonth").textContent = [...stamps].filter(k => k.startsWith(dkey(now).slice(0,7))).length;
+    $("mastered").textContent = masteredCount();
+
+    // 単元マップ
+    const STL = ["未挑戦","挑戦中","合格","クリア"];
     let html = "", lastPart = "";
     SECTIONS.forEach(s => {
-      if (s.part !== lastPart){ html += '<p class="part">' + esc(s.part) + '</p>'; lastPart = s.part; }
-      const qs = QUESTIONS.filter(q => q.s === s.key);
-      const done = qs.filter(q => rec[q.id]);
-      const ok = done.filter(q => rec[q.id].last === 1).length;
-      const pct = qs.length ? Math.round(ok / qs.length * 100) : 0;
-      html += '<button class="secbtn" data-sec="' + s.key + '">' +
-        '<span class="nm tight">' + bx(s.name) + '</span>' +
-        '<span class="st">' + (done.length ? "正解 " + ok + " / " + qs.length + "問" : "未挑戦（" + qs.length + "問）") +
-        '<span class="bar"><i style="width:' + pct + '%"></i></span></span></button>';
+      if (s.part !== lastPart){ html += (lastPart ? '</div>' : '') + '<p class="part">' + esc(s.part) + '</p><div class="map">'; lastPart = s.part; }
+      const v = secState(s.key);
+      html += '<div class="tile s' + v.st + '">' +
+        '<button class="go" data-sec="' + s.key + '"><div class="nm tight">' + bx(s.name) + '</div>' +
+        '<div class="st">' + (v.done ? "正解 " + v.ok + " / " + v.total + "問" : v.total + "問") + '</div>' +
+        '<span class="stl">' + STL[v.st] + '</span></button>' +
+        (v.st === 2 ? '<button class="boss" data-boss="' + s.key + '">ボスに挑む</button>' : '') +
+        (v.st === 3 ? '<div class="won">称号「' + esc(s.badge) + '」</div>' : '') +
+        '</div>';
     });
+    html += '</div>';
     $("sectionList").innerHTML = html;
-    $("sectionList").querySelectorAll(".secbtn").forEach(b => b.onclick = () => startSection(b.dataset.sec));
+    $("sectionList").querySelectorAll(".go").forEach(b => b.onclick = () => startSection(b.dataset.sec));
+    $("sectionList").querySelectorAll(".boss").forEach(b => b.onclick = () => startBoss(b.dataset.boss));
+
+    // 称号
+    $("badgeList").innerHTML = SECTIONS.map(s => meta.boss[s.key]
+      ? '<span class="badge">' + esc(s.badge) + '</span>'
+      : '<span class="badge lock">？？？（' + esc(s.name) + '）</span>').join("");
     resetArm = false; $("btnReset").textContent = "この端末の記録を消す";
   }
 
@@ -270,10 +419,20 @@
     const name = SECTIONS.find(s => s.key === key).name;
     begin(list, name);
   }
-  function begin(list, label){
+  function startBoss(key){
+    const pool = QUESTIONS.filter(q => q.s === key && q.lv === 2);
+    const sec = SECTIONS.find(s => s.key === key);
+    begin(shuffle(pool).slice(0, BOSS_N), "ボス：" + sec.name, "boss", key);
+  }
+  function startReview(){
+    const dy = day();
+    const left = Math.max(dy.rvGoal - dy.rv, 0);
+    begin(dueList().slice(0, left > 0 ? left : PER_SESSION), "今日の復習", "review");
+  }
+  function begin(list, label, kind, bossKey){
     // できた実感から入れるよう、基本→共テ型の順に並べる
     list = list.slice().sort((a,b) => a.lv - b.lv);
-    session = { list, label, i:0, results:[] };
+    session = { list, label, i:0, results:[], kind: kind || "normal", bossKey: bossKey || "", stamped:false };
     show("quiz"); renderQuestion();
   }
 
@@ -283,8 +442,8 @@
     $("qSection").textContent = session.label === secName ? secName : session.label + "｜" + secName;
     $("qNum").textContent = (session.i + 1) + " / " + session.list.length;
     $("qBar").style.width = (session.i / session.list.length * 100) + "%";
-    $("qTag").textContent = q.lv === 1 ? "基本" : "共テ型";
-    $("qTag").className = "tag l" + q.lv;
+    $("qTag").textContent = session.kind === "boss" ? "ボス問題" : (session.kind === "review" ? "復習・" : "") + (q.lv === 1 ? "基本" : "共テ型");
+    $("qTag").className = "tag " + (session.kind === "boss" ? "boss" : session.kind === "review" ? "rv" : "l" + q.lv);
     $("qText").innerHTML = bx(q.q);
 
     session.order = shuffle([0,1,2,3]);
@@ -307,8 +466,18 @@
 
     const r = rec[q.id] || { n:0, w:0 };
     r.n++; if (!ok) r.w++; r.last = ok ? 1 : 0; r.t = Date.now();
+    const t = today();
+    if (!ok){ r.due = addDays(t, 1); r.streak = 0; r.mastered = false; }
+    else if (r.due && r.due <= t){
+      r.streak = (r.streak || 0) + 1;
+      if (r.streak >= 2){ r.mastered = true; r.due = null; } else r.due = addDays(t, 3);
+    }
     rec[q.id] = r; save();
     session.results.push({ id:q.id, ok });
+    const dy = day();
+    if (session.kind === "review") dy.rv++; else dy.n++;
+    if (!dy.stamp && normaDone(dy)){ dy.stamp = true; session.stamped = true; }
+    saveMeta();
 
     $("feedback").innerHTML =
       '<div class="feedback ' + (ok ? "ok" : "ng") + '">' +
@@ -346,12 +515,29 @@
       '<div class="ans">正解：' + esc(q.c[0]) + '</div>' +
       '<div class="wexp">' + expHtml(q.e) + '</div></div>').join("");
     session.wrong = wrong;
+    let cel = "";
+    session.bossWon = false;
+    if (session.kind === "boss"){
+      const sec = SECTIONS.find(s => s.key === session.bossKey);
+      if (ok === total && !meta.boss[session.bossKey]){ meta.boss[session.bossKey] = today(); saveMeta(); }
+      session.bossWon = ok === total;
+      cel += ok === total
+        ? '<p class="celebrate boss">ボスを倒した！「' + esc(sec.name) + '」クリア<br>称号「' + esc(sec.badge) + '」を手に入れた</p>'
+        : '<p class="celebrate boss">あと一歩。解説を読んだら、別の3問で再挑戦しよう</p>';
+      $("rMsg").textContent = ok === total ? "全問正解。" : "ボスは3問とも正解でクリアです。";
+    }
+    if (session.stamped) cel += '<p class="celebrate">今日のノルマ達成！カレンダーにスタンプを押しました</p>';
+    $("rCelebrate").innerHTML = cel;
+    $("btnBossAgain").classList.toggle("hidden", !(session.kind === "boss" && ok < total));
     show("result");
     $("rSend").textContent = "";
     if (SEND_ON && studentCode){
       const q = lsGet(QUEUE_KEY, []);
       q.push({ sid: Date.now().toString(36) + Math.random().toString(36).slice(2,8), code: studentCode,
                t: new Date().toISOString(), label: session.label,
+               kind: { normal:"通常", review:"復習", boss:"ボス" }[session.kind],
+               clear: session.bossWon ? secName[session.bossKey] : "",
+               stamp: session.stamped ? 1 : 0, mastered: masteredCount(),
                answers: session.results.map(r => ({ id:r.id, unit: secName[byId[r.id].s], ok: r.ok })) });
       lsSet(QUEUE_KEY, q);
       $("rSend").textContent = "先生に記録を送っています…";
@@ -366,12 +552,13 @@
   $("btnQuit").onclick = () => { renderHome(); show("home"); };
   $("btnHome").onclick = () => { renderHome(); show("home"); };
   $("btnRetryWrong").onclick = () => begin(session.wrong, "まちがえた問題");
-  $("btnWrong").onclick = () => begin(pick(wrongIds().map(id => byId[id]), PER_SESSION), "まちがえた問題");
+  $("btnReview").onclick = startReview;
+  $("btnBossAgain").onclick = () => startBoss(session.bossKey);
   $("btnMix").onclick = () => begin(pick(QUESTIONS, PER_SESSION), "全単元ミックス");
   let resetArm = false;
   $("btnReset").onclick = () => {
     if (!resetArm){ resetArm = true; $("btnReset").textContent = "本当に消す場合は、もう一度押してください"; return; }
-    rec = {}; save(); renderHome();
+    rec = {}; save(); meta = { days:{}, boss:{} }; saveMeta(); renderHome();
   };
 
   $("btnCode").onclick = async () => {
@@ -387,8 +574,11 @@
     $("btnCode").disabled = false;
   };
 
+  migrate();
   renderHome();
   flushQueue();
+  // 日付が変わったまま開きっぱなしのとき、トップに戻ったら更新する
+  document.addEventListener("visibilitychange", () => { if (!document.hidden && !$("home").classList.contains("hidden")) renderHome(); });
 })();
 </script>
 </body>

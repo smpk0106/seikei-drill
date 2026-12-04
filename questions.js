@@ -3,16 +3,17 @@
 // lv: 1=用語・基本 / 2=共通テスト型（文の正誤）
 // c[0] が正解（表示するときに並びをシャッフルする）
 // chk: 先生の確認が必要な点（生徒には表示しない）
+// badge: 単元クリア（ボス問題に全問正解）でもらえる称号
 
 const SECTIONS = [
-  { key: "shijo",   name: "市場機構",           part: "経済のしくみ" },
-  { key: "kokumin", name: "国民所得と経済成長", part: "経済のしくみ" },
-  { key: "kinyu",   name: "金融のしくみ",       part: "経済のしくみ" },
-  { key: "zaisei",  name: "財政のしくみ",       part: "経済のしくみ" },
-  { key: "sengo",   name: "戦後日本経済のあゆみ", part: "日本経済の歩み" },
-  { key: "teitai",  name: "経済の停滞と再生",   part: "日本経済の歩み" },
-  { key: "kokyo1",  name: "青年期と源流思想",   part: "公共（第1・2問）" },
-  { key: "kokyo2",  name: "近現代の思想と公正な社会", part: "公共（第1・2問）" }
+  { key: "shijo",   name: "市場機構",           part: "経済のしくみ", badge: "需要と供給の達人" },
+  { key: "kokumin", name: "国民所得と経済成長", part: "経済のしくみ", badge: "GDPハンター" },
+  { key: "kinyu",   name: "金融のしくみ",       part: "経済のしくみ", badge: "日銀マスター" },
+  { key: "zaisei",  name: "財政のしくみ",       part: "経済のしくみ", badge: "財政の番人" },
+  { key: "sengo",   name: "戦後日本経済のあゆみ", part: "日本経済の歩み", badge: "高度成長の語り部" },
+  { key: "teitai",  name: "経済の停滞と再生",   part: "日本経済の歩み", badge: "平成経済の探偵" },
+  { key: "kokyo1",  name: "青年期と源流思想",   part: "公共（第1・2問）", badge: "源流思想の賢者" },
+  { key: "kokyo2",  name: "近現代の思想と公正な社会", part: "公共（第1・2問）", badge: "正義論の論客" }
 ];
 
 const QUESTIONS = [

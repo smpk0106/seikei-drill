@@ -6,3 +6,9 @@
 - `questions.js`：問題データ（問題を追加・修正するときはこのファイルを直す）
 - `config.js`：記録の送り先（Google Apps ScriptのURL）
 - `budoux-ja.min.js`：日本語の改行位置を整えるライブラリ（BudouX、Apache License 2.0）
+
+## やる気が続く仕組み（2026-12-05追加）
+- 今日のノルマ：10問＋その日の復習（上限10問）。達成するとカレンダーにスタンプ
+- 復習：まちがえた問題は翌日と3日後に出る。2回続けて正解で「克服」
+- 単元マップ：未挑戦／挑戦中／合格（8割正解）／クリア（ボス問題3問に全問正解）。クリアで称号（questions.js の badge）
+- 数値は index.html の NORMA_NEW・REVIEW_MAX・PASS_RATE・BOSS_N で変えられる
