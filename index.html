@@ -68,6 +68,8 @@
   .exp .step,.wexp .step{margin-top:6px}
   .exp .calc,.wexp .calc{margin:2px 0 4px 1.4em;padding:2px 10px;background:rgba(255,255,255,.75);border-left:3px solid var(--main);border-radius:4px;font-variant-numeric:tabular-nums;white-space:nowrap;overflow-x:auto}
   .eg{margin:8px 0;padding:8px 10px;border:1.5px dashed #7a4a00;border-radius:8px;background:rgba(255,255,255,.8)}
+  .doc{margin:8px 0;padding:8px 10px;border-left:4px solid #2f4f6f;border-radius:4px;background:#f3f6f9}
+  .doc .eglabel{color:#2f4f6f}
   .eglabel{display:inline-block;font-size:.8rem;font-weight:700;color:#7a4a00;border:1px solid currentColor;border-radius:4px;padding:0 6px;margin-right:6px}
   .exp .line+.step,.exp .calc+.line,.exp .step+.line{margin-top:6px}
   .feedback .src{font-size:.85rem;color:var(--sub);margin-top:6px}
@@ -311,6 +313,8 @@
   // 解説を行ごとに分け、①②…の手順と計算の行を見分けやすくする
   function expHtml(t){
     return String(t).split("\n").map(l => {
+      const dm = l.match(/^(資料|その後|出典)：/);
+      if (dm) return '<div class="doc"><span class="eglabel">' + dm[1] + '</span>' + esc(l.slice(dm[0].length)) + '</div>';
       if (/^たとえ：/.test(l)) return '<div class="eg"><span class="eglabel">たとえ</span>' + esc(l.replace(/^たとえ：/, "")) + '</div>';
       const cls = /^[①②③④⑤]/.test(l) ? "step" : /^　/.test(l) ? "calc" : "line";
       return '<div class="' + cls + '">' + esc(l.replace(/^　/, "")) + '</div>';
